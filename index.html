@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DAFEX Digital Media | Data. Strategy. Results.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-navy: #0A1633;
+      --bg-navy-card: #102047;
+      --bg-navy-deep: #060D1F;
+      --accent-red: #E31E24;
+      --accent-red-hover: #C2161C;
+      --text-white: #F8FAFC;
+      --text-muted: #A6B4CC;
+      --border-subtle: rgba(248, 250, 252, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-navy);
+      color: var(--text-white);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .brand-name, .faq-question {
+      font-family: "Space Grotesk", sans-serif;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    header {
+      background-color: rgba(6, 13, 31, 0.94);
+      border-bottom: 1px solid var(--border-subtle);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(8px);
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 72px;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand-name {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--text-white);
+    }
+
+    .brand-name span {
+      color: var(--accent-red);
+    }
+
+    .brand-tagline {
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 0.95rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent-red);
+    }
+
+    .btn-primary {
+      background-color: var(--accent-red);
+      color: var(--text-white);
+      padding: 12px 22px;
+      border-radius: 8px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      display: inline-block;
+      transition: background-color 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-red-hover);
+    }
+
+    .hero {
+      padding: 84px 0 64px;
+      background: radial-gradient(circle at top right, rgba(227, 30, 36, 0.2), transparent 52%);
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4.5vw, 3.35rem);
+      line-height: 1.15;
+      margin-bottom: 18px;
+      max-width: 780px;
+    }
+
+    .hero h1 span {
+      color: var(--accent-red);
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 1.08rem;
+      max-width: 640px;
+      margin-bottom: 28px;
+    }
+
+    .section {
+      padding: 64px 0;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .section-title {
+      font-size: 1.85rem;
+      margin-bottom: 12px;
+    }
+
+    .section-subtitle {
+      color: var(--text-muted);
+      margin-bottom: 32px;
+      max-width: 620px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background-color: var(--bg-navy-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 24px;
+    }
+
+    .card h3 {
+      margin-bottom: 10px;
+      font-size: 1.15rem;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .audit-form {
+      background-color: var(--bg-navy-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 28px;
+      max-width: 680px;
+      display: grid;
+      gap: 16px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    label {
+      font-size: 0.9rem;
+      color: #E2E8F0;
+    }
+
+    input, select, textarea {
+      background-color: var(--bg-navy-deep);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-white);
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      width: 100%;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: 2px solid var(--accent-red);
+      border-color: transparent;
+    }
+
+    .faq-list {
+      display: grid;
+      gap: 12px;
+      max-width: 820px;
+    }
+
+    .faq-item {
+      background-color: var(--bg-navy-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .faq-question {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: var(--text-white);
+      padding: 18px 20px;
+      text-align: left;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .faq-answer {
+      display: none;
+      padding: 0 20px 18px;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .faq-item.open .faq-answer {
+      display: block;
+    }
+
+    footer {
+      background-color: var(--bg-navy-deep);
+      border-top: 1px solid var(--border-subtle);
+      padding: 36px 0;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a:hover {
+      color: var(--text-white);
+    }
+
+    @media (max-width: 600px) {
+      .hero {
+        padding: 60px 0 48px;
+      }
+
+      .section {
+        padding: 48px 0;
+      }
+
+      .audit-form {
+        padding: 20px;
+      }
+
+      .nav-links {
+        gap: 14px;
+        font-size: 0.88rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <!-- TODO: Replace with your exact DAFEX logo image/component -->
+      <a href="#" class="brand" id="brand-logo">
+        <div class="brand-name">DAFEX <span>DIGITAL</span></div>
+        <div class="brand-tagline">Data . Strategy . Results</div>
+      </a>
+      <nav class="nav-links">
+        <a href="#services">Services</a>
+        <a href="#audit">Free Audit</a>
+        <a href="#faq">FAQ</a>
+        <!-- TODO: Replace href below with your exact LinkedIn profile/company URL -->
+        <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <h1>Growth-Focused Digital Marketing &amp; <span>Visual Media</span></h1>
+        <p>
+          DAFEX Digital Media helps local and growing brands scale with performance campaigns,
+          commercial photography, and high-retention short-form video.
+        </p>
+        <a href="#audit" class="btn-primary">Get a Free Growth Audit</a>
+      </div>
+    </section>
+
+    <section id="services" class="section">
+      <div class="container">
+        <h2 class="section-title">Core Capabilities</h2>
+        <p class="section-subtitle">Practical execution built around measurable business outcomes.</p>
+        <div class="grid-3">
+          <div class="card">
+            <h3>Performance &amp; Growth Strategy</h3>
+            <p>Targeted acquisition campaigns, conversion funnels, and structured reporting.</p>
+          </div>
+          <div class="card">
+            <h3>Commercial &amp; Product Media</h3>
+            <p>Crisp product catalog visuals, brand storytelling, and event coverage.</p>
+          </div>
+          <div class="card">
+            <h3>Short-Form Video &amp; Reels</h3>
+            <p>Edited and color-graded reels designed for reach, clarity, and lead generation.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="audit" class="section">
+      <div class="container">
+        <h2 class="section-title">Request Your Audit via WhatsApp</h2>
+        <p class="section-subtitle">Fill in your details and open WhatsApp directly with your audit brief ready.</p>
+        <form class="audit-form" id="whatsapp-audit-form">
+          <div class="form-group">
+            <label for="businessName">Business / Brand Name</label>
+            <input type="text" id="businessName" name="businessName" required placeholder="e.g., DAFEX Digital Media" />
+          </div>
+          <div class="form-group">
+            <label for="contactName">Your Name</label>
+            <input type="text" id="contactName" name="contactName" required placeholder="Your name" />
+          </div>
+          <div class="form-group">
+            <label for="serviceNeed">Primary Focus</label>
+            <select id="serviceNeed" name="serviceNeed">
+              <option value="Performance Marketing & Lead Generation">Performance Marketing &amp; Lead Generation</option>
+              <option value="Commercial / Product Photoshoot">Commercial / Product Photoshoot</option>
+              <option value="Reels & Video Editing">Reels &amp; Video Editing</option>
+              <option value="Full Digital Growth Package">Full Digital Growth Package</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="goals">Goals or Current Bottlenecks</label>
+            <textarea id="goals" name="goals" rows="3" placeholder="Tell us what you want to improve..."></textarea>
+          </div>
+          <button type="submit" class="btn-primary">Send Audit Request on WhatsApp</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="faq" class="section">
+      <div class="container">
+        <h2 class="section-title">Frequently Asked Questions</h2>
+        <p class="section-subtitle">Quick answers before we get started.</p>
+        <div class="faq-list">
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>How do we start working together?</span>
+              <span>+</span>
+            </button>
+            <div class="faq-answer">
+              Submit the audit form above to send your requirements directly on WhatsApp, and we will schedule a quick discovery call.
+            </div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>Can we update branding, logo assets, or links later?</span>
+              <span>+</span>
+            </button>
+            <div class="faq-answer">
+              Yes. Pushing updates to the connected GitHub repository automatically triggers a fresh deployment on Vercel.
+            </div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>Do you handle both visual production and digital campaigns?</span>
+              <span>+</span>
+            </button>
+            <div class="faq-answer">
+              Yes—from product/brand visuals and video edits to campaign execution and lead capture.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>&copy; <span id="year"></span> DAFEX Digital Media. All rights reserved.</div>
+      <div class="footer-links">
+        <a href="#services">Services</a>
+        <a href="#audit">Audit</a>
+        <!-- TODO: Replace href below with your exact LinkedIn profile/company URL -->
+        <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const WHATSAPP_NUMBER = "919092806003";
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    document.querySelectorAll(".faq-question").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const item = btn.parentElement;
+        const isOpen = item.classList.toggle("open");
+        btn.setAttribute("aria-expanded", String(isOpen));
+        btn.lastElementChild.textContent = isOpen ? "-" : "+";
+      });
+    });
+
+    document.getElementById("whatsapp-audit-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const business = document.getElementById("businessName").value.trim();
+      const name = document.getElementById("contactName").value.trim();
+      const focus = document.getElementById("serviceNeed").value;
+      const goals = document.getElementById("goals").value.trim();
+
+      const message = [
+        "Hello DAFEX Digital Media, I would like a growth audit:",
+        `Name: ${name}`,
+        `Business: ${business}`,
+        `Focus: ${focus}`,
+        goals ? `Goals/Notes: ${goals}` : null
+      ]
+        .filter(Boolean)
+        .join("\n");
+
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+    });
+  </script>
+</body>
+</html>
